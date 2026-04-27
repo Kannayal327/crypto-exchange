@@ -1,0 +1,846 @@
+/* ===================================
+   HOME PAGE - ENHANCED UI WITH GLASSMORPHISM
+   =================================== */
+
+.home-page {
+  position: relative;
+  padding: 64px 0 96px;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+  overflow: hidden;
+}
+
+/* Enhanced Hero Background with Gradient Mesh */
+.home-page::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 320px;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(220, 78, 120, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, #1e293b 0%, #334155 50%, #1e293b 100%);
+  z-index: 0;
+}
+
+/* Animated Floating Orbs */
+.home-page::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(220, 78, 120, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: float 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(30px, -30px) scale(1.1); }
+}
+
+.home-page__layout,
+.home-page__reviews-section {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===================================
+   LAYOUT GRID
+   =================================== */
+
+.home-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 56px;
+}
+
+@media (max-width: 1024px) {
+  .home-page__layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.home-page__primary-column,
+.home-page__sidebar {
+  display: grid;
+  gap: 24px;
+}
+
+.home-page__latest-section .home-page__table-card {
+  margin-top: 0;
+}
+
+/* ===================================
+   CARDS WITH GLASSMORPHISM
+   =================================== */
+
+.home-page__exchange-card,
+.home-page__table-card,
+.home-page__sidebar-card,
+.home-page__review-card {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 8px 32px 0 rgba(31, 38, 135, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset,
+    0 20px 60px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-page__exchange-card:hover,
+.home-page__table-card:hover,
+.home-page__sidebar-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 40px 0 rgba(31, 38, 135, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.6) inset,
+    0 24px 80px rgba(0, 0, 0, 0.12);
+}
+
+/* Card Glow */
+.home-page__card-glow {
+  position: absolute;
+  inset: auto auto -120px -100px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 78, 120, 0.2), rgba(99, 102, 241, 0.1) 50%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.1); }
+}
+
+/* ===================================
+   EXCHANGE PANELS
+   =================================== */
+
+.home-page__panels {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+@media (max-width: 768px) {
+  .home-page__panels {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.home-page__panel {
+  position: relative;
+  z-index: 1;
+  padding: 28px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(249, 250, 255, 0.9));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-page__panel:hover {
+  border-color: rgba(220, 78, 120, 0.3);
+  box-shadow: 0 8px 24px rgba(220, 78, 120, 0.1);
+}
+
+.home-page__panel-header {
+  margin-bottom: 24px;
+}
+
+.home-page__panel-label {
+  margin: 0;
+  color: #0f172a;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-page__panel-subtitle {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ===================================
+   FORM FIELDS
+   =================================== */
+
+.home-page__field {
+  display: grid;
+  gap: 8px;          /* FIX: tightened gap — was 12px, content was drifting */
+}
+
+.home-page__field + .home-page__field {
+  margin-top: 20px;
+}
+
+.home-page__field label {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+/* ===================================
+   SELECT DROPDOWN
+   =================================== */
+
+.home-page__select-wrap {
+  position: relative;
+}
+
+/* FIX: arrow pseudo uses :has() on the wrap — the old rule targeted
+   .home-page__select:focus + .home-page__select-wrap::after which is
+   structurally impossible (sibling must come *after*). Use :focus-within instead. */
+.home-page__select-wrap::after {
+  content: "▼";
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+  color: #64748b;
+  font-size: 0.7rem;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-page__select-wrap:focus-within::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* FIX: select gets its own border/height — NOT shared with input/input-group */
+.home-page__select {
+  width: 100%;
+  height: 52px;
+  padding: 0 48px 0 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 1rem;
+  font-weight: 500;
+  appearance: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* FIX: removed margin-bottom that was breaking grid gap rhythm */
+}
+
+.home-page__select:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 0 0 3px rgba(226, 232, 240, 0.5);
+}
+
+.home-page__select:focus {
+  outline: none;
+  border-color: #dc4e78;
+  box-shadow:
+    0 0 0 4px rgba(220, 78, 120, 0.15),
+    0 4px 12px rgba(220, 78, 120, 0.1);
+}
+
+/* ===================================
+   INPUT GROUP  (the bordered wrapper)
+   FIX: was defined TWICE with conflicting rules.
+   Merged into one canonical definition.
+   =================================== */
+
+.home-page__input-group {
+  display: flex;
+  align-items: stretch;       /* FIX: stretch so badge fills full height */
+  height: 52px;               /* FIX: explicit height, previously conflicted */
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;            /* FIX: restored — clips badge corners */
+  background: #ffffff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-page__input-group:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 0 0 3px rgba(226, 232, 240, 0.5);
+}
+
+.home-page__input-group:focus-within {
+  border-color: #dc4e78;
+  box-shadow:
+    0 0 0 4px rgba(220, 78, 120, 0.15),
+    0 4px 12px rgba(220, 78, 120, 0.1);
+}
+
+/* ===================================
+   INPUT (inside .home-page__input-group)
+   FIX: removed standalone border/height/margin — those belong on
+   the group wrapper, not the inner input.
+   =================================== */
+
+.home-page__input {
+  flex: 1;
+  min-width: 0;               /* FIX: prevents flex child overflow */
+  height: 100%;
+  padding: 0 14px;
+  border: none;               /* FIX: border is on the group, not here */
+  background: transparent;
+  color: #1e293b;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: "Space Grotesk", "Inter", monospace;
+  letter-spacing: -0.01em;
+}
+
+.home-page__input:focus {
+  outline: none;
+  /* FIX: no transform/box-shadow here — the group handles focus styling */
+}
+
+.home-page__input--readonly {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  cursor: not-allowed;
+  color: #64748b;
+}
+
+/* FIX: error state goes on the GROUP, not the input, so the ring
+   renders outside the full widget */
+.home-page__input-group--error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15);
+  animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-8px); }
+  75%       { transform: translateX(8px); }
+}
+
+/* ===================================
+   BADGE (currency tag inside input group)
+   =================================== */
+
+.home-page__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border-left: 2px solid rgba(220, 78, 120, 0.3);
+  background: linear-gradient(135deg, #dc4e78 0%, #be185d 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;             /* FIX: prevent badge from being squeezed */
+}
+
+/* ===================================
+   TRACK INPUT (sidebar — standalone, no badge)
+   =================================== */
+
+.home-page__track-input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.home-page__track-input:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 0 0 3px rgba(226, 232, 240, 0.5);
+}
+
+.home-page__track-input:focus {
+  outline: none;
+  border-color: #dc4e78;
+  box-shadow:
+    0 0 0 4px rgba(220, 78, 120, 0.15),
+    0 4px 12px rgba(220, 78, 120, 0.1);
+}
+
+/* ===================================
+   HELPER / HINT / RATE TEXT
+   =================================== */
+
+.home-page__helper,
+.home-page__hint,
+.home-page__rate {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.home-page__meta {
+  display: grid;
+  gap: 4px;
+}
+
+/* ===================================
+   SWAP BUTTON
+   =================================== */
+
+.home-page__swap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 8px solid #f8fafc;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  color: #dc4e78;
+  font-size: 1.5rem;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(220, 78, 120, 0.2);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.home-page__swap:hover {
+  background: linear-gradient(135deg, #dc4e78, #be185d);
+  color: #ffffff;
+  transform: translate(-50%, -50%) rotate(180deg) scale(1.1);
+  box-shadow:
+    0 12px 32px rgba(220, 78, 120, 0.3),
+    0 0 20px rgba(220, 78, 120, 0.4);
+}
+
+.home-page__swap:active {
+  transform: translate(-50%, -50%) rotate(180deg) scale(0.95);
+}
+
+/* ===================================
+   FOOTER / STATUS
+   =================================== */
+
+.home-page__footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 28px;
+}
+
+.home-page__status {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.home-page__rate {
+  color: #1e293b;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.home-page__error {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #dc2626;
+  font-weight: 600;
+  font-size: 0.95rem;
+  animation: fadeInUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===================================
+   ACTION BUTTONS
+   =================================== */
+
+.home-page__action,
+.home-page__sidebar-action {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #dc4e78 0%, #be185d 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow:
+    0 8px 24px rgba(220, 78, 120, 0.35);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-page__action::before,
+.home-page__sidebar-action::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-page__action:hover:not(:disabled)::before,
+.home-page__sidebar-action:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+.home-page__action:hover:not(:disabled),
+.home-page__sidebar-action:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 32px rgba(220, 78, 120, 0.4),
+    0 0 20px rgba(220, 78, 120, 0.5);
+}
+
+.home-page__action:active:not(:disabled),
+.home-page__sidebar-action:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.home-page__action:disabled,
+.home-page__sidebar-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+  box-shadow: none;
+  transform: none;
+}
+
+/* ===================================
+   SECTION HEADERS
+   =================================== */
+
+.home-page__section-header {
+  margin-bottom: 22px;
+}
+
+.home-page__section-header h2 {
+  margin: 0;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #0f172a 0%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-page__section-header p {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.home-page__section-header--compact {
+  margin-bottom: 16px;
+}
+
+.home-page__section-header--compact h2 {
+  font-size: 1.4rem;
+}
+
+
+/* ===================================
+   TABLES / LATEST EXCHANGES PREMIUM UI
+   =================================== */
+
+.home-page__table-card {
+  padding: 30px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(220, 78, 120, 0.12);
+  border-left: 5px solid #dc4e78;
+  box-shadow:
+    0 12px 32px rgba(15, 23, 42, 0.06),
+    0 0 0 1px rgba(255,255,255,0.7) inset;
+
+}
+
+.home-page__section-header h2::after {
+  content: " ● LIVE";
+  color: #10b981;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-left: 8px;
+  letter-spacing: 0.05em;
+  color: #10b981;
+  text-shadow: 0 0 10px rgba(16,185,129,.25);
+}
+
+.home-page__table-wrap {
+  overflow-x: auto;
+  border-radius: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.home-page__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.home-page__table thead {
+  background: transparent;
+}
+
+.home-page__table th {
+  padding: 14px 16px;
+  text-align: left;
+  color: #0f172a;
+  font-size: 0.80rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border-bottom: none;
+}
+
+.home-page__table td {
+  padding: 16px;
+  color: #334155;
+  font-size: 0.95rem;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.home-page__table td:first-child {
+  border-left: 1px solid #f1f5f9;
+  border-radius: 16px 0 0 16px;
+}
+
+.home-page__table td:last-child {
+  border-right: 1px solid #f1f5f9;
+  border-radius: 0 16px 16px 0;
+}
+
+.home-page__table tbody tr {
+  transition: all 0.25s ease;
+}
+
+.home-page__table tbody tr:hover {
+  transform: translateY(-3px);
+}
+
+.home-page__table tbody tr:hover td {
+  background: linear-gradient(
+    135deg,
+    rgba(220,78,120,0.04),
+    rgba(99,102,241,0.03)
+  );
+  box-shadow: 0 10px 22px rgba(15,23,42,0.05);
+}
+
+.home-page__asset-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-page__table-primary {
+  margin: 0;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.home-page__table-secondary {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: #6366f1;
+  font-weight: 600;
+}
+
+/* ===================================
+   ASSET BADGES
+   =================================== */
+
+.home-page__asset-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.home-page__asset-badge--green  { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; }
+.home-page__asset-badge--orange { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #fff; }
+.home-page__asset-badge--blue   { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: #fff; }
+
+/* ===================================
+   LATEST EXCHANGES LIST
+   =================================== */
+
+.home-page__exchanges-list {
+  display: grid;
+  gap: 14px;
+}
+
+.home-page__exchange-item {
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(248,250,252,0.8) 100%);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-page__exchange-item:hover {
+  background: linear-gradient(135deg, #fff 0%, #f8fafc 100%);
+  border-color: rgba(220, 78, 120, 0.3);
+  box-shadow: 0 4px 16px rgba(220, 78, 120, 0.1);
+  transform: translateX(4px);
+}
+
+.home-page__exchange-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.home-page__exchange-user   { flex: 1; color: #1e293b; font-weight: 600; font-size: 1rem; }
+.home-page__exchange-flow   { display: flex; align-items: center; gap: 8px; }
+.home-page__exchange-arrow  { color: #64748b; font-size: 1.1rem; }
+.home-page__exchange-details { display: grid; gap: 6px; }
+.home-page__exchange-amount { color: #334155; font-weight: 600; font-size: 0.95rem; }
+.home-page__exchange-date   { color: #64748b; font-size: 0.85rem; }
+
+/* ===================================
+   REVIEWS SECTION
+   =================================== */
+
+.home-page__reviews-section {
+  margin-top: 64px;
+  padding-top: 64px;
+  border-top: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.home-page__reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.home-page__review-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.home-page__review-card:nth-child(1) { animation-delay: 0.1s; }
+.home-page__review-card:nth-child(2) { animation-delay: 0.2s; }
+.home-page__review-card:nth-child(3) { animation-delay: 0.3s; }
+
+.home-page__review-stars  { margin: 0; color: #f59e0b; font-size: 1.1rem; }
+.home-page__review-copy   { margin: 0; color: #334155; line-height: 1.7; font-size: 0.95rem; }
+.home-page__review-author { display: flex; flex-direction: column; gap: 2px; }
+.home-page__review-author strong { color: #0f172a; font-size: 1rem; }
+.home-page__review-author span   { color: #64748b; font-size: 0.85rem; }
+
+/* legacy class aliases kept for backward compat */
+.home-page__review-name { margin: 0; color: #0f172a; font-weight: 700; font-size: 1.1rem; }
+.home-page__review-role { margin: 0; color: #64748b; font-size: 0.9rem; }
+.home-page__review-text { margin: 0; color: #334155; line-height: 1.7; font-size: 0.95rem; }
+
+/* ===================================
+   RESPONSIVE
+   =================================== */
+
+@media (max-width: 768px) {
+  .home-page { padding: 48px 0 72px; }
+  .home-page::before { height: 240px; }
+
+  .home-page__exchange-card,
+  .home-page__table-card,
+  .home-page__sidebar-card { padding: 24px; border-radius: 24px; }
+
+  .home-page__panel { padding: 22px; }
+  .home-page__panel-label { font-size: 1.3rem; }
+
+  .home-page__swap { width: 56px; height: 56px; font-size: 1.3rem; }
+
+  .home-page__reviews-section { margin-top: 48px; padding-top: 48px; }
+  .home-page__reviews-grid { grid-template-columns: 1fr; gap: 20px; }
+
+  .home-page__section-header h2 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 800;
+  background: linear-gradient(135deg,#0f172a,#dc4e78);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+  .home-page__table th,
+  .home-page__table td { padding: 12px; }
+}
+
+@media (max-width: 480px) {
+  .home-page__exchange-card,
+  .home-page__table-card,
+  .home-page__sidebar-card { padding: 20px; }
+
+  .home-page__panel { padding: 18px; }
+
+  .home-page__action,
+  .home-page__sidebar-action { min-height: 50px; font-size: 1rem; }
+}
+
+.home-page__latest-section {
+  width: 100%;
+  margin-top: 0;
+}

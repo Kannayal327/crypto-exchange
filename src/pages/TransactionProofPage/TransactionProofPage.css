@@ -1,0 +1,266 @@
+.transaction-proof {
+  min-height: calc(100vh - 180px);
+  background: linear-gradient(180deg, #f4f6fb 0%, #edf1f7 100%);
+}
+
+.transaction-proof__hero {
+  padding: 22px 0 0;
+}
+
+.transaction-proof__hero-bar {
+  padding: 34px 32px;
+  border-radius: 28px 28px 0 0;
+  background:
+    linear-gradient(rgba(25, 13, 50, 0.78), rgba(25, 13, 50, 0.78)),
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.1), transparent 38%),
+    linear-gradient(135deg, #1a1031 0%, #271645 50%, #16092b 100%);
+  color: #ffffff;
+  text-align: center;
+}
+
+.transaction-proof__back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: rgba(255, 255, 255, 0.84);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.transaction-proof__hero-bar h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.transaction-proof__container {
+  padding: 0 0 88px;
+}
+
+.transaction-proof__card {
+  width: min(100%, 760px);
+  margin: -12px auto 0;
+  padding: 28px;
+  border: 1px solid #e7ecf5;
+  border-radius: 0 0 28px 28px;
+  background: #ffffff;
+  box-shadow: 0 20px 44px rgba(27, 39, 76, 0.08);
+}
+
+/* summary card */
+.transaction-proof__summary {
+  padding: 24px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #07162e, #10294d);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(9, 25, 55, 0.2);
+}
+
+.transaction-proof__exchange-id,
+.transaction-proof__summary-text,
+.transaction-proof__supported,
+.transaction-proof__hint,
+.transaction-proof__success {
+  margin: 0;
+}
+
+.transaction-proof__exchange-id {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.transaction-proof__summary-text {
+  margin-top: 12px;
+  line-height: 1.7;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+/* send payment box */
+.transaction-proof__instructions {
+  margin-top: 22px;
+  padding: 24px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #091a33, #112b52);
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(8, 24, 52, 0.18);
+}
+
+.transaction-proof__instruction-copy,
+.transaction-proof__instruction-label,
+.transaction-proof__instruction-value {
+  margin: 0;
+}
+
+.transaction-proof__instruction-copy {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+}
+
+.transaction-proof__instruction-label {
+  margin-top: 10px;
+  color: #22c55e;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.transaction-proof__instruction-value {
+  margin-top: 12px;
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+/* receive box */
+.transaction-proof__recipient {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 22px;
+  border-radius: 18px;
+  background: #eef4ff;
+  border: 1px solid #d8e5ff;
+}
+
+.transaction-proof__recipient-label {
+  color: #64748b;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.transaction-proof__recipient-value {
+  color: #1d4ed8;
+  font-size: 1.3rem;
+  font-weight: 800;
+  word-break: break-all;
+}
+
+/* form */
+.transaction-proof__form {
+  margin-top: 26px;
+}
+
+.transaction-proof__form label {
+  display: block;
+  margin-bottom: 12px;
+  color: #243b6b;
+  font-weight: 700;
+}
+
+.transaction-proof__form label span {
+  color: #dd4e77;
+}
+
+.transaction-proof__upload-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.transaction-proof__file-input {
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 18px;
+  border: 1px solid #d9e2f1;
+  border-radius: 16px;
+  background: #f8fbff;
+  color: #223866;
+  font-size: 1rem;
+  font-weight: 600;
+  box-sizing: border-box;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.transaction-proof__file-input:focus {
+  border-color: #4f7cff;
+  box-shadow: 0 0 0 4px rgba(79, 124, 255, 0.12);
+}
+
+.transaction-proof__file-name {
+  color: #6f7d9d;
+}
+
+.transaction-proof__supported {
+  margin-top: 10px;
+  color: #f27b66;
+  font-size: 0.9rem;
+}
+
+.transaction-proof__hint,
+.transaction-proof__success {
+  margin-top: 14px;
+  line-height: 1.7;
+}
+
+.transaction-proof__hint {
+  color: #6f7d9d;
+}
+
+.transaction-proof__success {
+  color: #1b9157;
+  font-weight: 700;
+}
+
+/* button */
+.transaction-proof__action {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f05f89, #da4974 55%, #c83f67);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 16px 28px rgba(218, 73, 116, 0.22);
+  transition: 0.2s ease;
+}
+
+.transaction-proof__action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px rgba(218, 73, 116, 0.28);
+}
+
+.transaction-proof__action:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+  transform: none;
+}
+
+/* mobile */
+@media (max-width: 640px) {
+  .transaction-proof__hero-bar {
+    padding: 26px 20px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .transaction-proof__card {
+    padding: 20px;
+    border-radius: 0 0 22px 22px;
+  }
+
+  .transaction-proof__summary,
+  .transaction-proof__instructions,
+  .transaction-proof__recipient {
+    padding: 18px;
+  }
+
+  .transaction-proof__instruction-value {
+    font-size: 1.05rem;
+  }
+
+  .transaction-proof__recipient-value {
+    font-size: 1.1rem;
+  }
+
+  .transaction-proof__file-input {
+    min-height: 58px;
+    padding: 14px;
+  }
+}

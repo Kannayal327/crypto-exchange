@@ -1,0 +1,8 @@
+.not-found-page__card {
+  padding: 40px;
+  text-align: center;
+}
+
+.not-found-page__card .page-copy {
+  margin: 0 auto 24px;
+}

@@ -1,0 +1,465 @@
+/* =============================================
+   EXCHANGE PREVIEW PAGE
+   Brand: #dc4e78 pink | #6366f1 indigo | #10b981 green
+   ============================================= */
+
+/* ---------- PAGE ---------- */
+.exchange-preview {
+  padding: 50px 0 90px;
+  background:
+    radial-gradient(circle at top, rgba(220, 78, 120, 0.07), transparent 35%),
+    linear-gradient(180deg, #f9fafc 0%, #eef2f7 100%);
+}
+
+/* ---------- TOOLBAR ---------- */
+.exchange-preview__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.exchange-preview__back-link {
+  color: #475569;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.exchange-preview__back-link:hover {
+  color: #dc4e78;
+}
+
+.exchange-preview__rate {
+  color: #64748b;
+  font-weight: 500;
+  font-size: 0.88rem;
+}
+
+/* ---------- MAIN CARD ---------- */
+.exchange-preview__card {
+  padding: 32px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- HEADER ---------- */
+.exchange-preview__header {
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid #f0f2f8;
+}
+
+.exchange-preview__id {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.exchange-preview__id span {
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: linear-gradient(135deg, #dc4e78, #9333ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.exchange-preview__summary {
+  margin-top: 8px;
+  font-size: 0.97rem;
+  font-weight: 500;
+  color: #334155;
+  line-height: 1.6;
+}
+
+/* ---------- DETAILS GRID ---------- */
+.exchange-preview__details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 24px 0;
+  border-bottom: 1.5px solid #f0f2f8;
+}
+
+/* ---------- DETAIL SECTIONS ---------- */
+.exchange-preview__detail-section--send {
+  padding-right: 32px;
+  border-right: 1.5px solid #f0f2f8;
+}
+
+.exchange-preview__detail-section--recv {
+  padding-left: 32px;
+}
+
+.exchange-preview__detail-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.exchange-preview__detail-section--send .exchange-preview__detail-title {
+  color: #6366f1;
+}
+
+.exchange-preview__detail-section--recv .exchange-preview__detail-title {
+  color: #dc4e78;
+}
+
+/* ---------- DETAIL ROWS ---------- */
+.exchange-preview__detail-list {
+  border-top: 1px solid #f0f4f8;
+}
+
+.exchange-preview__detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid #f0f4f8;
+}
+
+.exchange-preview__detail-label {
+  font-size: 0.88rem;
+  color: #64748b;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.exchange-preview__detail-value {
+  font-weight: 800;
+  font-size: 0.92rem;
+  text-align: right;
+}
+
+/* Sending values — indigo */
+.exchange-preview__detail-section--send .exchange-preview__detail-value {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Receiving values — pink */
+.exchange-preview__detail-section--recv .exchange-preview__detail-value {
+  background: linear-gradient(135deg, #dc4e78, #be185d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- FORM ---------- */
+.exchange-preview__form {
+  padding-top: 26px;
+}
+
+.exchange-preview__form-label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #dc4e78;
+}
+
+.exchange-preview__form-label span {
+  color: #dc4e78;
+}
+
+/* ---------- ACCOUNT LIST ---------- */
+.account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- ACCOUNT CARD ---------- */
+.account-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1.5px solid #e8ecf4;
+  background: #fafbfd;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.account-card:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.1);
+  transform: translateY(-1px);
+}
+
+.account-card.active {
+  border: 2px solid #dc4e78;
+  background: linear-gradient(135deg, rgba(220, 78, 120, 0.05), rgba(220, 78, 120, 0.01));
+  box-shadow: 0 6px 20px rgba(220, 78, 120, 0.12);
+}
+
+/* manual variant */
+.account-card--manual {
+  border-style: dashed;
+  border-color: rgba(99, 102, 241, 0.3);
+  background: #f8f8ff;
+}
+
+.account-card--manual:hover {
+  border-color: #6366f1;
+  background: #f0f0ff;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.12);
+}
+
+.account-card--manual.active {
+  border: 2px dashed #6366f1;
+  background: rgba(99, 102, 241, 0.05);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.12);
+}
+
+/* ---------- CARD ICON ---------- */
+.account-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #f0f2f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.account-card.active .account-card__icon {
+  background: rgba(220, 78, 120, 0.1);
+}
+
+.account-card--manual .account-card__icon {
+  background: rgba(99, 102, 241, 0.08);
+}
+
+/* ---------- CARD INFO ---------- */
+.account-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-card__name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1e293b;
+  display: block;
+}
+
+.account-card.active .account-card__name {
+  background: linear-gradient(135deg, #dc4e78, #be185d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.account-card--manual .account-card__name,
+.account-card--manual.active .account-card__name {
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.account-card__sub {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- CHECK CIRCLE ---------- */
+.account-card__check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  color: #fff;
+  font-weight: 800;
+  transition: all 0.2s ease;
+}
+
+.account-card__check--active {
+  border-color: #dc4e78;
+  background: linear-gradient(135deg, #dc4e78, #be185d);
+}
+
+.account-card--manual .account-card__check--active {
+  border-color: #6366f1;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+}
+
+/* ---------- DEFAULT BADGE ---------- */
+.badge {
+  background: linear-gradient(135deg, #10b981, #22c55e);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* ---------- EMPTY ---------- */
+.empty {
+  text-align: center;
+  padding: 30px;
+  color: #94a3b8;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1.5px dashed #e2e8f0;
+  margin: 0;
+}
+
+/* ---------- MANUAL TEXT INPUT ---------- */
+.exchange-preview__input {
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  margin-top: 12px;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  background: #fff;
+  font-size: 0.95rem;
+  color: #1e293b;
+  transition: all 0.2s ease;
+}
+
+.exchange-preview__input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+/* ---------- ACTION BUTTON ---------- */
+.exchange-preview__action {
+  width: 100%;
+  height: 54px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #dc4e78 0%, #be185d 55%, #9333ea 100%);
+  color: #fff;
+  font-size: 0.97rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.15) inset,
+    0 12px 28px rgba(220, 78, 120, 0.32);
+}
+
+.exchange-preview__action:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 18px 36px rgba(220, 78, 120, 0.42);
+}
+
+.exchange-preview__action:active {
+  transform: translateY(0);
+}
+
+.exchange-preview__action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- SUPPORT CARD ---------- */
+.exchange-preview__support-card {
+  padding: 22px 28px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.exchange-preview__support-status {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #10b981, #059669);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.exchange-preview__support-copy {
+  color: #94a3b8;
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .exchange-preview__details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exchange-preview__detail-section--send {
+    padding-right: 0;
+    border-right: none;
+    padding-bottom: 22px;
+    border-bottom: 1.5px solid #f0f2f8;
+  }
+
+  .exchange-preview__detail-section--recv {
+    padding-left: 0;
+    padding-top: 22px;
+  }
+
+  .exchange-preview__toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .exchange-preview__card {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .exchange-preview__detail-row {
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+
+  .exchange-preview__detail-value {
+    text-align: left;
+  }
+}
